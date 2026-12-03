@@ -6,10 +6,10 @@ def resample(data: pd.DataFrame) -> pd.DataFrame:
 
     # Met deze grenzen / modulo kan je compressie aanpassen
     mask: bool = (
-        ((f >= 0) & (f < 100) & (f % 1 == 0))
-        | ((f >= 100) & (f < 1000) & (f % 5 == 0))
-        | ((f >= 1000) & (f < 5000) & (f % 10 == 0))
-        | ((f >= 5000) & (f <= 20000) & (f % 20 == 0))
+        ((f >= 0) & (f < 300) & (f % 1 == 0))
+        | ((f >= 300) & (f < 3000) & (f % 5 == 0))
+        | ((f >= 3000) & (f < 15000) & (f % 10 == 0))
+        | ((f >= 15000) & (f % 20 == 0))
     )
     return data.loc[mask]
 
@@ -24,13 +24,18 @@ FILES: list[str] = [
 # Import Excel files
 data: list[pd.DataFrame] = [pd.read_excel(file, skiprows=0) for file in FILES]
 
-master: pd.DataFrame = pd.DataFrame(
-    {
-        "Frequency (Hz)": data[0]["Frequency (Hz)"],
-        "Bass (dB)": data[0]["Power Response [dB]"],
-        "Mid (dB)": data[1]["Power Response [dB]"],
-        "Tweeter (dB)": data[2]["Power Response [dB]"],
-    }
+master: pd.DataFrame = (
+    data[0][["Frequency (Hz)", "Power Response [dB]"]]
+    .merge(
+        data[1][["Frequency (Hz)", "Power Response [dB]"]],
+        on="Frequency (Hz)",
+        how="inner",
+    )
+    .merge(
+        data[2][["Frequency (Hz)", "Power Response [dB]"]],
+        on="Frequency (Hz)",
+        how="inner",
+    )
 )
 
 # Resample de master frame

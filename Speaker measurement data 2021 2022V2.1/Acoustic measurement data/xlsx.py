@@ -37,4 +37,4 @@ master: pd.DataFrame = pd.DataFrame(
 master = resample(master)
 
 # Export to Excel
-master.to_excel("test.xlsx", index=False)
+master.to_excel("test.xlsx", index=False, header=False)

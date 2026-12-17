@@ -57,8 +57,7 @@ def makeGraph(
 
 
 FILES: list[str] = [
-    "measurement_2026-12-17_10_47_50.csv",
-    # "measurement_2026-12-17_11_56_59.csv",
+    "measurement_2026-12-17_18_18_16.csv",
     "measurement_2026-12-17_10_08_02.csv",
     "measurement_2026-12-17_11_33_43.csv",
     "measurement_2026-12-17_12_22_42.csv",
@@ -66,8 +65,7 @@ FILES: list[str] = [
 
 CONTEXT: list[tuple[str, float, float]] = [
     # ["NAME", LOWER_DB_BOUND, UPPER_DB_BOUND]
-    ("Bandpass frequeny response", -45, 0),
-    # ("Highpass frequency response", -75, 0),
+    ("Highpass frequency response", -75, 0),
     ("Lowpass frequency response", -65, 5),
     ("Power amplifier frequency response", 0, 30),
     ("Bandpass frequency response", -45, 0),
